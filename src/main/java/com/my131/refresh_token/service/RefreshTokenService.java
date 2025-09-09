@@ -49,16 +49,16 @@ public class RefreshTokenService {
 
         RefreshToken refreshToken = optionalToken.get();
 
-        if (refreshToken.isExpired()) {
+        if(refreshToken.isExpired()) {
             throw new RuntimeException("Refresh token expired");
         }
 
-        return  refreshToken;
+        return refreshToken;
     }
 
     @Transactional
-    public RefreshToken rotateRefreshToken(RefreshToken oldToken, User user) {
-
+    public RefreshToken rotateRefreshToken(RefreshToken oldToken, User user)
+    {
         oldToken.setUsed(true);
         refreshTokenRepository.save(oldToken);
 

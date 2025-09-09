@@ -19,7 +19,6 @@ import java.util.List;
 
 @Component
 @RequiredArgsConstructor
-@Slf4j
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final TokenService tokenService;
 
@@ -34,22 +33,18 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
             try {
                 Claims claims = tokenService.validateAccessToken(token);
-
                 String username = claims.getSubject();
-                String role = claims.get("roles", String.class);
-                log.info("role : {}", role);
+                String role = claims.get("role", String.class);
 
                 List<SimpleGrantedAuthority> authorities = List.of(
                         new SimpleGrantedAuthority("ROLE_" + role)
                 );
-                log.info("authorities : {}", authorities);
 
                 UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
                         username,
                         null,
                         authorities
                 );
-                log.info("filter : {}",authentication);
 
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             } catch (Exception e) {
