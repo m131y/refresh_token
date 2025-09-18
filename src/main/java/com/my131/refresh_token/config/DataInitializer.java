@@ -8,6 +8,10 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
+/**
+ * 개발/테스트 실습용 기본 계정(user, admin) 생성
+ * 애플리케이션 실행 시점에 초기 사용자 데이터를 DB에 저장
+ */
 @Component
 @RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {

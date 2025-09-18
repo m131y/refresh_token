@@ -15,11 +15,11 @@ import lombok.Setter;
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long id;    // 기본 키
 
     @Column(unique = true)
-    private String username;
+    private String username;    // 사용자 이름 (로그인 ID)
 
-    private String password;
-    private String role;
+    private String password;     // 암호화된 비밀번호
+    private String role;     // 사용자 권한 (예: "ROLE_USER", "ROLE_ADMIN")
 }

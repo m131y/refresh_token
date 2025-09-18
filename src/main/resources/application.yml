@@ -13,9 +13,13 @@ spring:
 
 jwt:
   secret: "myVeryLongSecretKeyForJWTTokenGeneration123456789"
-  access-token-expiration: 60    # 1? (????)
-  refresh-token-expiration: 300  # 5? (????)
+  access-token-expiration: 60    # 1분 (단위: 초)
+  refresh-token-expiration: 300  # 5분 (단위: 초)
+
 
 logging:
   level:
-    com.example.refresh_token: DEBUG
+    # 특정 패키지(com.example.refresh_token) 로그 레벨을 DEBUG로 설정
+    # 해당 패키지 내부 로직 실행 시, 디버그 메시지까지 상세하게 출력.
+    com.my131.refresh_token: DEBUG .
+
